@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  neo4j:
+    image: neo4j:5.15-community
+    container_name: cx_graph
+    ports:
+      - "7474:7474"  # HTTP (Browser)
+      - "7687:7687"  # Bolt (Driver connection)
+    environment:
+      - NEO4J_AUTH=neo4j/password
+      # Increase memory for smoother graph algorithms
+      - NEO4J_server_memory_heap_initial__size=1G
+      - NEO4J_server_memory_heap_max__size=2G
+    volumes:
+      - ./data/neo4j_data:/data
+      - ./data/neo4j_logs:/logs
+      - ./data/processed:/var/lib/neo4j/import  # Mounts your CSV folder so Neo4j can see it
+    restart: unless-stopped

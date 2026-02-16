@@ -1,0 +1,44 @@
+# --- Python & Virtual Environments ---
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+cx_env/
+*.egg-info/
+
+# --- Project Specific Data (Heavy Files) ---
+# Ignore the data folder contents
+data/ops_raw/*
+data/reviews_raw/*
+data/processed/*
+
+# Ignore the heavy files we moved to the root
+*.db
+*.csv
+*.sqlite3
+flight_ops.db
+reviews_safe.csv
+reviews_final.csv
+
+# --- Docker & Neo4j Volumes ---
+# These folders contain the live graph database (do not commit!)
+data/neo4j_data/
+data/neo4j_logs/
+data/neo4j_import/
+.docker/
+
+# --- Environment Variables (Secrets) ---
+.env
+.env.local
+
+# --- IDE & OS Settings ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# --- Streamlit ---
+.streamlit/
